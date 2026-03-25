@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A polished browser-based Snake game with touch controls, local high score, and GitHub Pages-friendly static deployment."
+    />
+    <title>Neon Snake</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Syne:wght@700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Arcade / Static Site / Mobile Ready</p>
+          <h1>Neon Snake</h1>
+          <p class="hero-copy">
+            Guide the snake, chain long runs, and chase your best score with a
+            fast, responsive browser build designed for GitHub Pages.
+          </p>
+        </div>
+        <div class="stats-card">
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">High Score</span>
+            <strong id="high-score">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">State</span>
+            <strong id="game-state">Ready</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="game-panel">
+          <div class="panel-topbar">
+            <div class="badge">
+              <span class="badge-dot"></span>
+              <span id="speed-label">Speed x1.0</span>
+            </div>
+            <div class="control-row">
+              <button id="start-button" class="primary-button">Start Game</button>
+              <button id="pause-button" class="secondary-button" disabled>
+                Pause
+              </button>
+              <button id="restart-button" class="ghost-button">Restart</button>
+            </div>
+          </div>
+
+          <div class="canvas-shell">
+            <canvas
+              id="game-canvas"
+              width="600"
+              height="600"
+              aria-label="Snake game board"
+            ></canvas>
+
+            <div class="game-overlay" id="overlay">
+              <div class="overlay-card">
+                <p class="overlay-kicker" id="overlay-kicker">Ready when you are</p>
+                <h2 id="overlay-title">Tap start to play</h2>
+                <p id="overlay-message">
+                  Use arrow keys, WASD, swipe, or the touch pad to steer.
+                </p>
+                <button id="overlay-button" class="primary-button">
+                  Start Round
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="info-panel">
+          <section class="info-card">
+            <h2>Controls</h2>
+            <p>Desktop: Arrow keys or WASD. Space toggles pause.</p>
+            <p>Mobile: Swipe on the board or use the touch pad.</p>
+          </section>
+
+          <section class="info-card">
+            <h2>How It Plays</h2>
+            <p>
+              Every fruit adds points and slightly increases speed. Survive longer
+              runs to push the pace.
+            </p>
+          </section>
+
+          <section class="touch-card" aria-label="Touch controls">
+            <button class="touch-button up" data-direction="up" aria-label="Move up">
+              ▲
+            </button>
+            <div class="touch-middle">
+              <button
+                class="touch-button left"
+                data-direction="left"
+                aria-label="Move left"
+              >
+                ◀
+              </button>
+              <button
+                class="touch-button pause"
+                id="touch-pause-button"
+                aria-label="Pause or resume"
+              >
+                II
+              </button>
+              <button
+                class="touch-button right"
+                data-direction="right"
+                aria-label="Move right"
+              >
+                ▶
+              </button>
+            </div>
+            <button
+              class="touch-button down"
+              data-direction="down"
+              aria-label="Move down"
+            >
+              ▼
+            </button>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
